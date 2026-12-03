@@ -124,13 +124,19 @@ def referenced(path, references):
 
 
 @contextmanager
-def cache_activity(root):
-    """所有受管 Go 入口共享同一把锁，源码快照通过真实缓存路径定位锁。"""
+def cache_activity(root, *, recycle=False):
+    """共享锁保护构建；命令与租约可在加锁前、解锁后检查缓存容量。"""
+    if recycle:
+        safe_clean_cache(root)
     tools = (Path(root) / ".tools/gocache").resolve().parent
     tools.mkdir(parents=True, exist_ok=True)
-    with (tools / ".gocache-clean.lock").open("a+") as lock:
-        fcntl.flock(lock, fcntl.LOCK_SH)
-        yield
+    try:
+        with (tools / ".gocache-clean.lock").open("a+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            yield
+    finally:
+        if recycle:
+            safe_clean_cache(root)
 
 
 class RunLease:
@@ -144,7 +150,7 @@ class RunLease:
             raise RuntimeError("运行产物路径越界")
         self.lock = (self.runtime / ".run.lock").open("a+")
         fcntl.flock(self.lock, fcntl.LOCK_EX)
-        self.cache = cache_activity(root)
+        self.cache = cache_activity(root, recycle=True)
         cache_entered = False
         try:
             self.cache.__enter__()
@@ -436,6 +442,23 @@ def clean_cache(root, dry_run=False, references=None):
     except BlockingIOError:
         return dict(result, reason="受管Go任务持有缓存锁")
     return result
+
+
+def safe_clean_cache(root):
+    """缓存容量检查独立于运行产物节流；回收失败只告警，不改变业务退出状态。"""
+    root = Path(root).resolve()
+    if os.environ.get("STARTER_ISOLATED_BUILD") == "1" or (root / ".tools/gocache").is_symlink():
+        return {"skipped": "隔离子任务由父运行管理"}
+    try:
+        result = clean_cache(root)
+        if result["action"] == "回收Go缓存":
+            print("Go缓存自动回收完成：" + result["path"], flush=True)
+        elif result["bytes"] > CACHE_LIMIT:
+            print(f"Go缓存超过{CACHE_LIMIT // GIB} GiB，本轮保留：" + result["reason"], flush=True)
+        return result
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        print("Go缓存自动回收待处理：" + str(error), flush=True)
+        return {"errors": [str(error)]}
 
 
 def maintain(root, dry_run=False, cache=False, cache_only=False, automatic=False, only=None):

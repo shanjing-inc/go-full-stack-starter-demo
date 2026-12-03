@@ -24,3 +24,7 @@
 本地 STARTER_KIT_SOURCE 优先于应用根 .starter.local.json 的 kitSource；相对路径以应用根解析，必须是正确的 kit Go 模块，无效路径立即失败。setup、dev、generate、schema、check、test、coverage 和 build 共用选择，受控 workspace 与代际外部 kit 快照仅位于 .runtime，不改正式 go.mod/go.sum，也不改变 Dashboard 来源。取消本地配置恢复默认。
 
 正式 CI 设置 STARTER_KIT_MODE=installed、GOWORK=off，忽略本地配置并拒绝显式源码覆盖；必须从候选模块 zip 安装并核对版本、sum/goModSum、缓存目录及无 Replace。一次冻结最终应用后执行 setup/generate/check/test/test:go:coverage/build，生成后交付内容变化即失败。成功凭证与正式 kit 核对均匹配才可发布同一快照；失败续跑复用有效凭证，不再导出或验收。.starter.local.json、外部源码和候选状态不随应用交付。
+
+## Go 缓存自动回收
+
+缓存阈值为 4 GiB，工程命令与开发／验收租约通过 `cache_activity(root, recycle=True)` 在加共享锁前、释放后检查；普通锁调用默认不回收。`safe_clean_cache` 独立于运行目录每小时节流，超限时复用官方 `go clean -cache`；活跃 Go／语言服务进程及共享锁继续保护，最后释放锁的命令重新检查，仍忙碌时留待后续命令，无常驻轮询。成功、失败与正常中断均进入退出检查，回收错误只告警，不改变业务退出状态。隔离子任务及链接缓存由父运行管理。`scripts/test-runtime-cache.py` 随源码交付并接入 `pnpm test`，覆盖并发、容量边界、失败隔离与实际入口接线。

@@ -474,6 +474,7 @@ def run_project():
                     ["pnpm", "--filter", package, "test"],
                     env=frontend_environment(env, module=module),
                 )
+            run([sys.executable, ROOT / "scripts/test-runtime-cache.py"], env=env)
         if action == "check":
             run(["pnpm", "format:check"], env=env)
             run(
@@ -548,7 +549,7 @@ def run_project():
 
 
 def main():
-    with cache_activity(ROOT):
+    with cache_activity(ROOT, recycle=True):
         run_project()
 
 

@@ -21,8 +21,8 @@ cloud.google.com/go/monitoring v1.31.0 h1:LCuAoYiq8snyL/eDAG/VC73uWFXeax8+YEfmoN
 cloud.google.com/go/monitoring v1.31.0/go.mod h1:7uk2dIJIf7ra64dI1VuQ0ttoFqvtKjdzq46u6zNP1hU=
 cloud.google.com/go/spanner v1.96.1 h1:pLmq5/Fj+Yu6YGRBz9oMPm3ZRQIeG14FYBWFwhZZaIA=
 cloud.google.com/go/spanner v1.96.1/go.mod h1:VqMSp/YlTofUq1q6ekkXBAmhAs6X860YL0I8wo7i+k0=
-codeup.aliyun.com/shanjing/labs/go-full-stack-starter.git/packages/go-server-kit v1.2.2 h1:nC7gWSa42qmZcd2e+fDaMZJT42FxpRDmYMvRRc/8VF0=
-codeup.aliyun.com/shanjing/labs/go-full-stack-starter.git/packages/go-server-kit v1.2.2/go.mod h1:LHdn+ji8Hhr/YocJWLQCtbgsgEe6HcFwW6BtWmR4K0Y=
+codeup.aliyun.com/shanjing/labs/go-full-stack-starter.git/packages/go-server-kit v1.2.3 h1:HzcjoJqju4agRrEM8sDnPXkYU8c7J3gpbzGlvigdgdo=
+codeup.aliyun.com/shanjing/labs/go-full-stack-starter.git/packages/go-server-kit v1.2.3/go.mod h1:LHdn+ji8Hhr/YocJWLQCtbgsgEe6HcFwW6BtWmR4K0Y=
 filippo.io/edwards25519 v1.2.0 h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
 filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q77mc=
 github.com/99designs/gqlgen v0.17.95 h1:882h7F5iJImgtyUVttc4MOK2NbzbMYc2oyNeHqkjpP4=

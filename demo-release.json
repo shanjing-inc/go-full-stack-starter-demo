@@ -3,13 +3,13 @@
     "layout": "app-layout-v2",
     "application": "projects/multi-database-demo",
     "sourceRepository": "https://codeup.aliyun.com/shanjing/labs/go-full-stack-starter.git",
-    "sourceCommit": "19125945cfc4755da7509d2f90094b53eeee79df",
+    "sourceCommit": "194c057dcb3a7a015ce395137d82f73d0ba5442f",
     "dependencies": {
         "go": {
             "codeup.aliyun.com/shanjing/labs/go-full-stack-starter.git/packages/go-server-kit": {
-                "version": "v1.2.2",
-                "sourceCommit": "19125945cfc4755da7509d2f90094b53eeee79df",
-                "sum": "h1:nC7gWSa42qmZcd2e+fDaMZJT42FxpRDmYMvRRc/8VF0=",
+                "version": "v1.2.3",
+                "sourceCommit": "194c057dcb3a7a015ce395137d82f73d0ba5442f",
+                "sum": "h1:HzcjoJqju4agRrEM8sDnPXkYU8c7J3gpbzGlvigdgdo=",
                 "goModSum": "h1:LHdn+ji8Hhr/YocJWLQCtbgsgEe6HcFwW6BtWmR4K0Y="
             }
         },
@@ -247,7 +247,7 @@
         },
         ".trellis/spec/backend/quality-guidelines.md": {
             "source": "projects/multi-database-demo/.trellis/spec/backend/quality-guidelines.md",
-            "sha256": "fbbdaf9a5be10a0ed0f7d23ab254abc87ac86a537260e916bab8ab6382c6edc7",
+            "sha256": "aeb87df06f3da7b4d130d47dbc6ba9f450bb1d4035a16cc280d4b556fef81658",
             "mode": 420
         },
         ".trellis/spec/frontend/index.md": {
@@ -357,13 +357,13 @@
         },
         "backend/go.mod": {
             "source": "projects/multi-database-demo/backend/go.mod",
-            "sha256": "d1d8313e2d17fb511e8d941656d3ee973c10cb1ba798568470156f3ef13d8be1",
+            "sha256": "413380e3c7710e28dcd911df37200895a5da9d0112232257f9f95e148e389122",
             "mode": 420,
             "sourceSha256": "17331f30ad263adf4e8f74005a76c8bec422f325b2944f310b4040eafeebe742"
         },
         "backend/go.sum": {
             "source": "projects/multi-database-demo/backend/go.sum",
-            "sha256": "47149b99e50f82e447a1861fc9934b5dc4f0484a5929f19b08d6579fabe245f8",
+            "sha256": "3775cb825dc37bf6be0f560d1cfcc069020599d14063fa7dbf3a8d946df41d6e",
             "mode": 420,
             "sourceSha256": "933df95a56d0a10f09b321faa09768858b24afb30a79fe1bfa7d6c93a0b9bab1"
         },
@@ -1787,7 +1787,7 @@
         },
         "release-dependencies.json": {
             "source": "projects/multi-database-demo/release-dependencies.json",
-            "sha256": "bb50c99cce93ea0f96c49d6678033f6164661a291421e7e2defdf0d7bd20eb43",
+            "sha256": "3a40e78dd2372aa5b83405f26611f06a1ead61f9992571a4a8cd0892c7221ab5",
             "mode": 420,
             "sourceSha256": "9bfa50dbb53ee7da0bc4980bb7b8baf64ea8b30a1ef2a972870510a4e6621d32"
         },
@@ -1833,12 +1833,12 @@
         },
         "scripts/project.py": {
             "source": "scripts/project.py",
-            "sha256": "9f411e94d30ff4b2d24a3587c0305ef386ef60c1486b12482d8ecd50cced5e5b",
+            "sha256": "441f2d86d79fe89ea8daae320c53c381f9be78afecf3d5f77ee2255056416f82",
             "mode": 420
         },
         "scripts/runtime_cleanup.py": {
             "source": "scripts/runtime_cleanup.py",
-            "sha256": "c77f36df07b78e5e827afd817112dd52542e12170994e89e144a8c6b6c18ace7",
+            "sha256": "72ad0eb7114b42a02c6700bebd396ee2ecee49c4c25645b5e0901f0e9d2d9ad5",
             "mode": 420
         },
         "scripts/setup.py": {
@@ -1849,6 +1849,11 @@
         "scripts/starter_context.py": {
             "source": "scripts/starter_context.py",
             "sha256": "e6e4a1f333cbc40bae06608f1fd227aeaafce1d50627b764dae6fa79ab8718af",
+            "mode": 420
+        },
+        "scripts/test-runtime-cache.py": {
+            "source": "scripts/test-runtime-cache.py",
+            "sha256": "450cc3ad332f3fa3d951e3cc16debe0a00d3c65d3216bcfc326d78d1c1650389",
             "mode": 420
         },
         "scripts/toolchain.py": {

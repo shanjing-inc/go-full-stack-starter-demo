@@ -1,9 +1,9 @@
 {
     "go": {
         "codeup.aliyun.com/shanjing/labs/go-full-stack-starter.git/packages/go-server-kit": {
-            "version": "v1.2.2",
-            "sourceCommit": "19125945cfc4755da7509d2f90094b53eeee79df",
-            "sum": "h1:nC7gWSa42qmZcd2e+fDaMZJT42FxpRDmYMvRRc/8VF0=",
+            "version": "v1.2.3",
+            "sourceCommit": "194c057dcb3a7a015ce395137d82f73d0ba5442f",
+            "sum": "h1:HzcjoJqju4agRrEM8sDnPXkYU8c7J3gpbzGlvigdgdo=",
             "goModSum": "h1:LHdn+ji8Hhr/YocJWLQCtbgsgEe6HcFwW6BtWmR4K0Y="
         }
     },
